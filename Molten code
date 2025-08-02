@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Molten — Couture Cakes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fffaf6; color: #3b2b20;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #6b4226;
+  }
+  nav {
+    position: sticky; top: 0; width: 100%;
+    background: rgba(255, 250, 240, 0.95);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem; z-index: 1000;
+    backdrop-filter: blur(10px);
+  }
+  nav .logo { font-size: 2.5rem; font-weight: 700; color: #a15a2c; }
+  nav ul { display: flex; list-style: none; gap: 2rem; }
+  nav ul li a {
+    color: #a15a2c; text-decoration: none; font-weight: 600; font-size: 1.1rem;
+  }
+  nav ul li a:hover { border-bottom: 2px solid #a15a2c; }
+
+  .hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f4e5d5, #fffaf6);
+    text-align: center;
+  }
+  .hero h1 { font-size: 3.5rem; }
+
+  .floating-order-btn {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #a15a2c; color: white;
+    padding: 1rem 2rem; border-radius: 50px;
+    font-weight: bold; font-size: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    cursor: pointer; z-index: 1001;
+  }
+
+  .slider-container {
+    position: relative; width: 100%; height: 60vh; overflow: hidden; margin-top: 3rem;
+  }
+  .slides {
+    display: flex; transition: transform 0.5s ease-in-out;
+    height: 100%;
+  }
+  .slide {
+    min-width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .slide h1 {
+    color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    font-size: 2.5rem; background: rgba(0,0,0,0.4);
+    padding: 1rem 2rem; border-radius: 20px;
+  }
+  .slider-nav {
+    position: absolute; bottom: 1rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 1rem;
+  }
+  .slider-nav button {
+    background: #a15a2c; border: none;
+    width: 15px; height: 15px; border-radius: 50%;
+    opacity: 0.6; cursor: pointer;
+  }
+  .slider-nav button.active { opacity: 1; }
+
+  section {
+    padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; text-align: center;
+  }
+  .flavor-card {
+    background: #fff3e8; padding: 2rem; border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 2rem;
+    transition: transform 0.3s ease;
+  }
+  .flavor-card:hover { transform: translateY(-10px); }
+  .flavor-card h3 { color: #a15a2c; margin-bottom: 1rem; }
+
+  .special-order {
+    background: #f8eee4; padding: 5rem 2rem; border-radius: 30px;
+  }
+  .special-order button {
+    background: #a15a2c; color: white; padding: 1rem 3rem;
+    border: none; border-radius: 50px;
+    font-size: 1.3rem; font-weight: bold;
+    cursor: pointer;
+  }
+  .special-order button:hover { background: #743c1e; }
+
+  .review-card {
+    background: #fffaf0; padding: 2rem; border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); margin: 1rem 0;
+  }
+
+  footer {
+    text-align: center; padding: 3rem 1rem;
+    background: #3b2b20; color: #fcefe0;
+  }
+
+  form label {
+    font-weight: 600;
+    display: block;
+    margin-top: 1.5rem;
+  }
+  form input, form select {
+    width: 100%; padding: 0.8rem; margin-top: 0.5rem;
+    border: 1px solid #ccc; border-radius: 10px;
+    font-size: 1rem;
+  }
+  form button {
+    background: #a15a2c; color: white; padding: 1rem 2rem;
+    border: none; border-radius: 50px;
+    font-weight: bold; font-size: 1.2rem; width: 100%; margin-top: 1.5rem;
+    cursor: pointer;
+  }
+  form button:hover {
+    background: #743c1e;
+  }
+
+  @media(max-width:768px) {
+    .hero h1 { font-size: 2rem; }
+    .floating-order-btn { bottom: 1rem; right: 1rem; padding: 0.7rem 1.5rem; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Molten</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#special">Special Order</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Couture Cakes for Elegant Tastes</h1>
+</div>
+
+<button class="floating-order-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+
+<div class="slider-container">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1599789197514-cc91a449bbf3?auto=format&fit=crop&w=1600&q=80')">
+      <h1>Salted Caramel</h1>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1562440499-7df17d0a3f7b?auto=format&fit=crop&w=1600&q=80')">
+      <h1>Macadamia</h1>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505253210343-42bb1317170c?auto=format&fit=crop&w=1600&q=80')">
+      <h1>Pistachio Dream</h1>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1589739908750-fb985982f7c5?auto=format&fit=crop&w=1600&q=80')">
+      <h1>Hazelnut Praline</h1>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80')">
+      <h1>Classic Chocolate Cake</h1>
+    </div>
+  </div>
+  <div class="slider-nav" id="slider-nav">
+    <button data-slide="0" class="active"></button>
+    <button data-slide="1"></button>
+    <button data-slide="2"></button>
+    <button data-slide="3"></button>
+    <button data-slide="4"></button>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="flavor-card"><h3>Salted Caramel</h3><p>50 AED</p></div>
+  <div class="flavor-card"><h3>Macadamia</h3><p>50 AED</p></div>
+  <div class="flavor-card"><h3>Pistachio Dream</h3><p>50 AED</p></div>
+  <div class="flavor-card"><h3>Hazelnut Praline</h3><p>50 AED</p></div>
+  <div class="flavor-card"><h3>Classic Chocolate Cake</h3><p>50 AED</p></div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>Molten is not just a cake shop; it's a couture experience designed for dessert lovers who seek elegance, richness, and perfection in every bite.</p>
+</section>
+
+<section id="special" class="special-order">
+  <h2>Special Orders</h2>
+  <p>For events, VIP gifts, or custom flavors, our bespoke service creates a personalized experience crafted for you.</p>
+  <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Request Special Order</button>
+</section>
+
+<section id="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="review-card"><p>"The Pistachio Dream is a true luxury experience."</p><strong>- Layla H.</strong></div>
+  <div class="review-card"><p>"Molten’s cakes feel like a boutique jewelry box of flavors."</p><strong>- Omar S.</strong></div>
+  <div class="review-card"><p>"Hazelnut Praline was decadent beyond words."</p><strong>- Reem A.</strong></div>
+</section>
+
+<section id="order">
+  <h2>Place Your Order</h2>
+  <form action="https://formsubmit.co/moltencakesabudhabi@gmail.com" method="POST" >
+    <input type="hidden" name="_captcha" value="false" />
+    <label>Your Name</label>
+    <input type="text" name="Name" required />
+    <label>Phone Number</label>
+    <input type="tel" name="Phone" required />
+    <label>Select Cake Flavor</label>
+    <select name="Flavor" required>
+      <option>Salted Caramel</option>
+      <option>Macadamia</option>
+      <option>Pistachio Dream</option>
+      <option>Hazelnut Praline</option>
+      <option>Classic Chocolate Cake</option>
+    </select>
+    <label>Quantity</label>
+    <input type="number" name="Quantity" min="1" value="1" required />
+    <button type="submit">Submit Order</button>
+  </form>
+</section>
+
+<footer>&copy; 2025 Molten. All rights reserved.</footer>
+
+<script>
+  const slides = document.getElementById('slides');
+  const navButtons = document.querySelectorAll('#slider-nav button');
+  navButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      slides.style.transform = 'translateX(' + (-index * 100) + '%)';
+      navButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
